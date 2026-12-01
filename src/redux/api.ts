@@ -191,8 +191,16 @@ export const finishReading = async (readingData: {
   return data;
 };
 
-export const deleteReading = async (id: string) => {
-  const { data } = await nextServer.delete("/books/reading", { data: { id } });
+export const deleteReading = async ({
+  bookId,
+  readingId,
+}: {
+  bookId: string;
+  readingId: string;
+}) => {
+  const { data } = await nextServer.delete("/books/reading", {
+    data: { bookId, readingId, id: readingId },
+  });
   return data;
 };
 

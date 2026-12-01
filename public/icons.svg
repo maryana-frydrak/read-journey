@@ -61,5 +61,9 @@
 <symbol id="icon-chevron-down" viewBox="0 0 32 32">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3" d="M8 12l8 8 8-8"></path>
 </symbol>
+<symbol id="icon-reading-chart" viewBox="0 0 77 32">
+<path fill="#30b94d" style="fill: var(--color1, #30b94d)" opacity="0.2" d="M76.241 1.28l-75.52 10.779v19.941h75.52v-30.72z"></path>
+<path fill="#30b94d" style="fill: var(--color1, #30b94d)" d="M74.364 0.204l-73.288 11.849c-0.698 0.113-1.172 0.77-1.059 1.468l0.204 1.264c0.113 0.698 0.77 1.172 1.468 1.059l73.288-11.849c0.698-0.113 1.172-0.77 1.059-1.468l-0.204-1.264c-0.113-0.698-0.77-1.172-1.468-1.059z"></path>
+</symbol>
 </defs>
 </svg>

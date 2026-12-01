@@ -6,6 +6,8 @@ import { finishReading, getBookById, startReading } from "@/redux/api";
 import { Book, BookWithProgress } from "@/types";
 import Loader from "@/components/Loader/Loader";
 import styles from "./page.module.css";
+import { deleteReading } from "@/redux/api";
+import ReadingDiary from "@/components/ReadingDiary/ReadingDiary";
 
 function hasActiveReadingSession(bookData: BookWithProgress | null): boolean {
   if (!bookData) return false;
@@ -28,11 +30,14 @@ export default function ReadingPage() {
   const searchParams = useSearchParams();
   const bookId = searchParams.get("bookId");
 
-  const [book, setBook] = useState<Book | null>(null);
+  const [book, setBook] = useState<BookWithProgress | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [pageNumber, setPageNumber] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isReading, setIsReading] = useState(false);
+  const [deletingSessionId, setDeletingSessionId] = useState<string | null>(
+    null,
+  );
 
   const syncBookState = useCallback((bookData: BookWithProgress | null) => {
     setBook(bookData);
@@ -89,6 +94,22 @@ export default function ReadingPage() {
     }
   };
 
+  const handleDeleteSession = async (sessionId: string) => {
+    const targetBookId = book?._id || book?.id || bookId;
+    if (!targetBookId || deletingSessionId) return;
+
+    try {
+      setDeletingSessionId(sessionId);
+      await deleteReading({ bookId: targetBookId, readingId: sessionId });
+      const refreshedData = await getBookById(targetBookId);
+      syncBookState(refreshedData.book || refreshedData);
+    } catch (error) {
+      console.error("Failed to delete reading session:", error);
+    } finally {
+      setDeletingSessionId(null);
+    }
+  };
+
   return (
     <div className={styles.container}>
       <aside className={styles.sidebar}>
@@ -114,7 +135,7 @@ export default function ReadingPage() {
           </button>
         </form>
 
-        <div className={styles.progressSection}>
+        {/* <div className={styles.progressSection}>
           <h3 className={styles.progressTitle}>Progress</h3>
           <p className={styles.progressText}>
             Here you will see when and how much you read.
@@ -130,7 +151,34 @@ export default function ReadingPage() {
               className={styles.starIcon}
             />
           </div>
-        </div>
+        </div> */}
+
+        {book?.progress && book.progress.length > 0 ? (
+          <ReadingDiary
+            sessions={book.progress}
+            totalPages={book.totalPages}
+            onDeleteSession={handleDeleteSession}
+            deletingId={deletingSessionId}
+          />
+        ) : (
+          <div className={styles.progressSection}>
+            <h3 className={styles.progressTitle}>Progress</h3>
+            <p className={styles.progressText}>
+              Here you will see when and how much you read.
+              <br /> To record, click on the red button above.
+            </p>
+
+            <div className={styles.starWrapper}>
+              <img
+                src="/images/star.png"
+                alt="Star"
+                width={50}
+                height={70}
+                className={styles.starIcon}
+              />
+            </div>
+          </div>
+        )}
       </aside>
 
       <main className={styles.content}>
