@@ -30,6 +30,12 @@ function formatDuration(startStr?: string, endStr?: string): string {
   return `${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
 }
 
+function getPagesRead(session: ReadingSession): number {
+  const startPage = session.startPage ?? 0;
+  const finishPage = session.finishPage ?? startPage;
+  return Math.max(0, finishPage - startPage);
+}
+
 function calculateSpeed(
   pagesRead: number,
   startStr?: string,
@@ -84,6 +90,30 @@ export default function ReadingDiary({
     );
   }
 
+  const reversedSessions = [...completedSessions].reverse();
+  const groupedByDay: {
+    dateKey: string;
+    sessions: ReadingSession[];
+    totalDayPages: number;
+  }[] = [];
+
+  for (const session of reversedSessions) {
+    const dateKey = formatDate(session.finishReading || session.startReading);
+    const pagesRead = getPagesRead(session);
+    const existing = groupedByDay.find((g) => g.dateKey === dateKey);
+
+    if (existing) {
+      existing.sessions.push(session);
+      existing.totalDayPages += pagesRead;
+    } else {
+      groupedByDay.push({
+        dateKey,
+        sessions: [session],
+        totalDayPages: pagesRead,
+      });
+    }
+  }
+
   return (
     <div className={styles.diarySection}>
       <div className={styles.diaryHeader}>
@@ -115,100 +145,107 @@ export default function ReadingDiary({
 
       <div className={styles.diaryBox}>
         <ul className={styles.diaryList}>
-          {[...completedSessions].reverse().map((session, index) => {
-            const sessionId = session._id || session.id || String(index);
-            const startPage = session.startPage ?? 0;
-            const finishPage = session.finishPage ?? startPage;
-            const pagesRead = Math.max(0, finishPage - startPage);
-            const percent =
-              totalPages && totalPages > 0
-                ? ((pagesRead / totalPages) * 100).toFixed(1)
-                : null;
-            const dateLabel = formatDate(
-              session.finishReading || session.startReading,
-            );
-            const durationLabel = formatDuration(
-              session.startReading,
-              session.finishReading,
-            );
-            const speed = calculateSpeed(
-              pagesRead,
-              session.startReading,
-              session.finishReading,
-              (session as ReadingSession & { speed?: number }).speed,
-            );
-
-            return (
-              <li
-                key={sessionId}
-                className={`${styles.diaryItem} ${index > 0 ? styles.diaryItemMuted : ""}`}
-              >
-                <div className={styles.topRow}>
-                  <div className={styles.dateGroup}>
-                    <span className={styles.squareDot} />
-                    <span className={styles.dateText}>{dateLabel}</span>
-                  </div>
-                  <span className={styles.pagesTotal}>{pagesRead} pages</span>
+          {groupedByDay.map((group, groupIndex) => (
+            <li
+              key={`${group.dateKey}-${groupIndex}`}
+              className={`${styles.diaryItem} ${groupIndex > 0 ? styles.diaryItemMuted : ""}`}
+            >
+              <div className={styles.topRow}>
+                <div className={styles.dateGroup}>
+                  <span className={styles.squareDot} />
+                  <span className={styles.dateText}>{group.dateKey}</span>
                 </div>
+                <span className={styles.pagesTotal}>
+                  {group.totalDayPages} pages
+                </span>
+              </div>
 
-                <div className={styles.bottomRow}>
-                  <div className={styles.statsGroup}>
-                    {percent !== null && (
-                      <span className={styles.percentText}>{percent}%</span>
-                    )}
-                    {durationLabel && (
-                      <span className={styles.durationText}>
-                        {durationLabel}
-                      </span>
-                    )}
-                  </div>
+              <div className={styles.sessionList}>
+                {group.sessions.map((session, sessionIndex) => {
+                  const sessionId =
+                    session._id ||
+                    session.id ||
+                    `${group.dateKey}-${sessionIndex}`;
+                  const pagesRead = getPagesRead(session);
+                  const percent =
+                    totalPages && totalPages > 0
+                      ? ((pagesRead / totalPages) * 100).toFixed(1)
+                      : null;
+                  const durationLabel = formatDuration(
+                    session.startReading,
+                    session.finishReading,
+                  );
+                  const speed = calculateSpeed(
+                    pagesRead,
+                    session.startReading,
+                    session.finishReading,
+                    (session as ReadingSession & { speed?: number }).speed,
+                  );
 
-                  <div className={styles.rightMeta}>
-                    <div className={styles.chartBlock}>
-                      <svg
-                        width="60"
-                        height="25"
-                        className={styles.chartSvg}
-                        aria-hidden="true"
-                      >
-                        <use href="/icons.svg#icon-reading-chart" />
-                      </svg>
-                      {speed !== null && (
-                        <span className={styles.speedText}>
-                          {speed} pages per hour
-                        </span>
-                      )}
-                    </div>
-
-                    {(session._id || session.id) && (
-                      <button
-                        type="button"
-                        className={styles.deleteBtn}
-                        onClick={() =>
-                          onDeleteSession(session._id || session.id!)
-                        }
-                        disabled={deletingId === (session._id || session.id)}
-                        title="Delete reading record"
-                        aria-label="Delete reading record"
-                      >
-                        {deletingId === (session._id || session.id) ? (
-                          "..."
-                        ) : (
-                          <svg
-                            width="14"
-                            height="14"
-                            className={styles.trashIcon}
-                          >
-                            <use href="/icons.svg#icon-trash" />
-                          </svg>
+                  return (
+                    <div key={sessionId} className={styles.sessionRow}>
+                      <div className={styles.statsGroup}>
+                        {percent !== null && (
+                          <span className={styles.percentText}>{percent}%</span>
                         )}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+                        {durationLabel && (
+                          <span className={styles.durationText}>
+                            {durationLabel}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className={styles.rightMeta}>
+                        <div className={styles.chartBlock}>
+                          <svg
+                            width="60"
+                            height="25"
+                            className={styles.chartSvg}
+                            aria-hidden="true"
+                          >
+                            <use href="/icons.svg#icon-reading-chart" />
+                          </svg>
+                          {speed !== null && (
+                            <span className={styles.speedText}>
+                              {speed} pages
+                              <br /> per hour
+                            </span>
+                          )}
+                        </div>
+
+                        {(session._id || session.id) && (
+                          <button
+                            type="button"
+                            className={styles.deleteBtn}
+                            onClick={() =>
+                              onDeleteSession(session._id || session.id!)
+                            }
+                            disabled={
+                              deletingId === (session._id || session.id)
+                            }
+                            title="Delete reading record"
+                            aria-label="Delete reading record"
+                          >
+                            {deletingId === (session._id || session.id) ? (
+                              "..."
+                            ) : (
+                              <svg
+                                width="14"
+                                height="14"
+                                className={styles.trashIcon}
+                              >
+                                <use href="/icons.svg#icon-trash" />
+                              </svg>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
