@@ -252,3 +252,100 @@
   fill: none;
   display: block;
 }
+
+.statsDescription {
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #686868;
+}
+
+.statsBox {
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #262626;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.circleWrapper {
+  position: relative;
+  width: 189px;
+  height: 189px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circleSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.circleTrack {
+  fill: none;
+  stroke-width: 12;
+  stroke: #1f1f1f;
+}
+
+.circleProgress {
+  fill: none;
+  stroke: #30b94d;
+  stroke-width: 12;
+  stroke-linecap: butt;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.circleCenterPercent {
+  position: absolute;
+  font-weight: 700;
+  font-size: 20px;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f9f9f9;
+}
+
+.statsLegend {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.legendSquare {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background-color: #30b94d;
+}
+
+.legendTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legendPercent {
+  font-weight: 500;
+  font-size: 18px;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #f9f9f9;
+}
+
+.legendPages {
+  font-weight: 500;
+  font-size: 12px;
+
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+  color: #686868;
+}

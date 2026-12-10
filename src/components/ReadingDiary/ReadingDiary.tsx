@@ -2,6 +2,7 @@
 
 import { ReadingSession } from "@/types";
 import styles from "./ReadingDiary.module.css";
+import { useState } from "react";
 
 interface ReadingDiaryProps {
   sessions: ReadingSession[];
@@ -61,6 +62,8 @@ export default function ReadingDiary({
   onDeleteSession,
   deletingId,
 }: ReadingDiaryProps) {
+  const [mode, setMode] = useState<"diary" | "statistics">("diary");
+
   const completedSessions = sessions.filter(
     (s) =>
       typeof s.finishPage === "number" ||
@@ -114,18 +117,38 @@ export default function ReadingDiary({
     }
   }
 
+  const totalReadPages = completedSessions.reduce(
+    (sum, session) => sum + getPagesRead(session),
+    0,
+  );
+
+  const progressPercent =
+    totalPages && totalPages > 0
+      ? Math.min(100, Number(((totalReadPages / totalPages) * 100).toFixed(2)))
+      : 0;
+
   return (
     <div className={styles.diarySection}>
       <div className={styles.diaryHeader}>
-        <h3 className={styles.diaryTitle}>Diary</h3>
+        <h3 className={styles.diaryTitle}>
+          {mode === "diary" ? "Diary" : "Statistics"}
+        </h3>
         <div className={styles.modeIcons}>
           <button
             type="button"
             className={styles.modeBtn}
+            onClick={() => setMode("diary")}
             title="Diary"
             aria-label="Diary"
+            aria-pressed={mode === "diary"}
           >
-            <svg width="20" height="20" className={styles.modeIconActive}>
+            <svg
+              width="20"
+              height="20"
+              className={
+                mode === "diary" ? styles.modeIconActive : styles.modeIcon
+              }
+            >
               <use href="/icons.svg#icon-hourglass" />
             </svg>
           </button>
@@ -133,121 +156,178 @@ export default function ReadingDiary({
           <button
             type="button"
             className={styles.modeBtn}
+            onClick={() => setMode("statistics")}
             title="Statistics"
             aria-label="Statistics"
+            aria-pressed={mode === "statistics"}
           >
-            <svg width="20" height="20" className={styles.modeIcon}>
+            <svg
+              width="20"
+              height="20"
+              className={
+                mode === "statistics" ? styles.modeIconActive : styles.modeIcon
+              }
+            >
               <use href="/icons.svg#icon-pie-chart" />
             </svg>
           </button>
         </div>
       </div>
 
-      <div className={styles.diaryBox}>
-        <ul className={styles.diaryList}>
-          {groupedByDay.map((group, groupIndex) => (
-            <li
-              key={`${group.dateKey}-${groupIndex}`}
-              className={`${styles.diaryItem} ${groupIndex > 0 ? styles.diaryItemMuted : ""}`}
-            >
-              <div className={styles.topRow}>
-                <div className={styles.dateGroup}>
-                  <span className={styles.squareDot} />
-                  <span className={styles.dateText}>{group.dateKey}</span>
+      {mode === "statistics" && (
+        <p className={styles.statsDescription}>
+          Each page, each chapter is a new round of knowledge, a new step
+          towards understanding. <br /> By rewriting statistics, we create our
+          own <br /> reading history.
+        </p>
+      )}
+
+      {mode === "diary" ? (
+        <div className={styles.diaryBox}>
+          <ul className={styles.diaryList}>
+            {groupedByDay.map((group, groupIndex) => (
+              <li
+                key={`${group.dateKey}-${groupIndex}`}
+                className={`${styles.diaryItem} ${groupIndex > 0 ? styles.diaryItemMuted : ""}`}
+              >
+                <div className={styles.topRow}>
+                  <div className={styles.dateGroup}>
+                    <span className={styles.squareDot} />
+                    <span className={styles.dateText}>{group.dateKey}</span>
+                  </div>
+                  <span className={styles.pagesTotal}>
+                    {group.totalDayPages} pages
+                  </span>
                 </div>
-                <span className={styles.pagesTotal}>
-                  {group.totalDayPages} pages
-                </span>
-              </div>
 
-              <div className={styles.sessionList}>
-                {group.sessions.map((session, sessionIndex) => {
-                  const sessionId =
-                    session._id ||
-                    session.id ||
-                    `${group.dateKey}-${sessionIndex}`;
-                  const pagesRead = getPagesRead(session);
-                  const percent =
-                    totalPages && totalPages > 0
-                      ? ((pagesRead / totalPages) * 100).toFixed(1)
-                      : null;
-                  const durationLabel = formatDuration(
-                    session.startReading,
-                    session.finishReading,
-                  );
-                  const speed = calculateSpeed(
-                    pagesRead,
-                    session.startReading,
-                    session.finishReading,
-                    (session as ReadingSession & { speed?: number }).speed,
-                  );
+                <div className={styles.sessionList}>
+                  {group.sessions.map((session, sessionIndex) => {
+                    const sessionId =
+                      session._id ||
+                      session.id ||
+                      `${group.dateKey}-${sessionIndex}`;
+                    const pagesRead = getPagesRead(session);
+                    const percent =
+                      totalPages && totalPages > 0
+                        ? ((pagesRead / totalPages) * 100).toFixed(1)
+                        : null;
+                    const durationLabel = formatDuration(
+                      session.startReading,
+                      session.finishReading,
+                    );
+                    const speed = calculateSpeed(
+                      pagesRead,
+                      session.startReading,
+                      session.finishReading,
+                      (session as ReadingSession & { speed?: number }).speed,
+                    );
 
-                  return (
-                    <div key={sessionId} className={styles.sessionRow}>
-                      <div className={styles.statsGroup}>
-                        {percent !== null && (
-                          <span className={styles.percentText}>{percent}%</span>
-                        )}
-                        {durationLabel && (
-                          <span className={styles.durationText}>
-                            {durationLabel}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className={styles.rightMeta}>
-                        <div className={styles.chartBlock}>
-                          <svg
-                            width="60"
-                            height="25"
-                            className={styles.chartSvg}
-                            aria-hidden="true"
-                          >
-                            <use href="/icons.svg#icon-reading-chart" />
-                          </svg>
-                          {speed !== null && (
-                            <span className={styles.speedText}>
-                              {speed} pages
-                              <br /> per hour
+                    return (
+                      <div key={sessionId} className={styles.sessionRow}>
+                        <div className={styles.statsGroup}>
+                          {percent !== null && (
+                            <span className={styles.percentText}>
+                              {percent}%
+                            </span>
+                          )}
+                          {durationLabel && (
+                            <span className={styles.durationText}>
+                              {durationLabel}
                             </span>
                           )}
                         </div>
 
-                        {(session._id || session.id) && (
-                          <button
-                            type="button"
-                            className={styles.deleteBtn}
-                            onClick={() =>
-                              onDeleteSession(session._id || session.id!)
-                            }
-                            disabled={
-                              deletingId === (session._id || session.id)
-                            }
-                            title="Delete reading record"
-                            aria-label="Delete reading record"
-                          >
-                            {deletingId === (session._id || session.id) ? (
-                              "..."
-                            ) : (
-                              <svg
-                                width="14"
-                                height="14"
-                                className={styles.trashIcon}
-                              >
-                                <use href="/icons.svg#icon-trash" />
-                              </svg>
+                        <div className={styles.rightMeta}>
+                          <div className={styles.chartBlock}>
+                            <svg
+                              width="60"
+                              height="25"
+                              className={styles.chartSvg}
+                              aria-hidden="true"
+                            >
+                              <use href="/icons.svg#icon-reading-chart" />
+                            </svg>
+                            {speed !== null && (
+                              <span className={styles.speedText}>
+                                {speed} pages
+                                <br /> per hour
+                              </span>
                             )}
-                          </button>
-                        )}
+                          </div>
+
+                          {(session._id || session.id) && (
+                            <button
+                              type="button"
+                              className={styles.deleteBtn}
+                              onClick={() =>
+                                onDeleteSession(session._id || session.id!)
+                              }
+                              disabled={
+                                deletingId === (session._id || session.id)
+                              }
+                              title="Delete reading record"
+                              aria-label="Delete reading record"
+                            >
+                              {deletingId === (session._id || session.id) ? (
+                                "..."
+                              ) : (
+                                <svg
+                                  width="14"
+                                  height="14"
+                                  className={styles.trashIcon}
+                                >
+                                  <use href="/icons.svg#icon-trash" />
+                                </svg>
+                              )}
+                            </button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+                    );
+                  })}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div className={styles.statsBox}>
+          <div className={styles.circleWrapper}>
+            <svg className={styles.circleSvg} viewBox="0 0 189 189">
+              <circle
+                className={styles.circleTrack}
+                cx="94.5"
+                cy="94.5"
+                r="68"
+              />
+              <circle
+                className={styles.circleProgress}
+                cx="94.5"
+                cy="94.5"
+                r="68"
+                strokeDasharray={2 * Math.PI * 68}
+                strokeDashoffset={
+                  2 * Math.PI * 68 -
+                  (progressPercent / 100) * (2 * Math.PI * 68)
+                }
+              />
+            </svg>
+            <span className={styles.circleCenterPercent}>
+              {progressPercent}%
+            </span>
+          </div>
+
+          <div className={styles.statsLegend}>
+            <span className={styles.legendSquare} />
+            <div className={styles.legendTextGroup}>
+              <span className={styles.legendPercent}>{progressPercent}%</span>
+              <span className={styles.legendPages}>
+                {totalReadPages} pages read
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
