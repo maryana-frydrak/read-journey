@@ -2,13 +2,14 @@
 
 import { ReadingSession } from "@/types";
 import styles from "./ReadingDiary.module.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface ReadingDiaryProps {
   sessions: ReadingSession[];
   totalPages?: number;
   onDeleteSession: (sessionId: string) => Promise<void>;
   deletingId: string | null;
+  onBookFinished?: () => void;
 }
 
 function formatDate(dateStr?: string): string {
@@ -61,6 +62,7 @@ export default function ReadingDiary({
   totalPages,
   onDeleteSession,
   deletingId,
+  onBookFinished,
 }: ReadingDiaryProps) {
   const [mode, setMode] = useState<"diary" | "statistics">("diary");
 
@@ -126,6 +128,17 @@ export default function ReadingDiary({
     totalPages && totalPages > 0
       ? Math.min(100, Number(((totalReadPages / totalPages) * 100).toFixed(2)))
       : 0;
+
+  const isBookFinished =
+    typeof totalPages === "number" &&
+    totalPages > 0 &&
+    totalReadPages >= totalPages;
+
+  useEffect(() => {
+    if (isBookFinished) {
+      onBookFinished?.();
+    }
+  }, [isBookFinished, onBookFinished]);
 
   return (
     <div className={styles.diarySection}>

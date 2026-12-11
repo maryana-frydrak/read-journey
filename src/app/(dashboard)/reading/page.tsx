@@ -3,11 +3,12 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { finishReading, getBookById, startReading } from "@/redux/api";
-import { Book, BookWithProgress } from "@/types";
+import { BookWithProgress } from "@/types";
 import Loader from "@/components/Loader/Loader";
 import styles from "./page.module.css";
 import { deleteReading } from "@/redux/api";
 import ReadingDiary from "@/components/ReadingDiary/ReadingDiary";
+import BookReadModal from "@/components/Modals/BookReadModal/BookReadModal";
 
 function hasActiveReadingSession(bookData: BookWithProgress | null): boolean {
   if (!bookData) return false;
@@ -38,6 +39,7 @@ export default function ReadingPage() {
   const [deletingSessionId, setDeletingSessionId] = useState<string | null>(
     null,
   );
+  const [isBookReadOpen, setIsBookReadOpen] = useState(false);
 
   const syncBookState = useCallback((bookData: BookWithProgress | null) => {
     setBook(bookData);
@@ -75,18 +77,46 @@ export default function ReadingPage() {
       return;
     }
 
+    const wasReading = isReading;
+
     try {
       setIsSubmitting(true);
 
-      if (!isReading) {
+      if (!wasReading) {
         await startReading({ id: targetBookId, page: parsedPage });
       } else {
         await finishReading({ id: targetBookId, page: parsedPage });
       }
 
       const refreshedData = await getBookById(targetBookId);
-      syncBookState(refreshedData.book || refreshedData);
+      const updatedBook: BookWithProgress = refreshedData.book || refreshedData;
+      syncBookState(updatedBook);
       setPageNumber("");
+
+      if (wasReading && updatedBook?.totalPages && updatedBook.totalPages > 0) {
+        const finishedSessions = Array.isArray(updatedBook.progress)
+          ? updatedBook.progress.filter(
+              (s) =>
+                typeof s.finishPage === "number" ||
+                Boolean(s.finishReading) ||
+                s.status === "inactive" ||
+                s.status === "finished",
+            )
+          : [];
+
+        const totalReadPages = finishedSessions.reduce((sum, session) => {
+          const start = session.startPage ?? 0;
+          const end = session.finishPage ?? start;
+          return sum + Math.max(0, end - start);
+        }, 0);
+
+        if (
+          totalReadPages >= updatedBook.totalPages ||
+          parsedPage >= updatedBook.totalPages
+        ) {
+          setIsBookReadOpen(true);
+        }
+      }
     } catch (error) {
       console.error("Reading action failed:", error);
     } finally {
@@ -134,24 +164,6 @@ export default function ReadingPage() {
             {isReading ? "To stop" : "To start"}
           </button>
         </form>
-
-        {/* <div className={styles.progressSection}>
-          <h3 className={styles.progressTitle}>Progress</h3>
-          <p className={styles.progressText}>
-            Here you will see when and how much you read.
-            <br /> To record, click on the red button above.
-          </p>
-
-          <div className={styles.starWrapper}>
-            <img
-              src="/images/star.png"
-              alt="Star"
-              width={50}
-              height={70}
-              className={styles.starIcon}
-            />
-          </div>
-        </div> */}
 
         {book?.progress && book.progress.length > 0 ? (
           <ReadingDiary
@@ -212,6 +224,10 @@ export default function ReadingPage() {
           <p className={styles.emptyText}>No book selected for reading</p>
         )}
       </main>
+      <BookReadModal
+        isOpen={isBookReadOpen}
+        onClose={() => setIsBookReadOpen(false)}
+      />
     </div>
   );
 }
