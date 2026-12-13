@@ -117,7 +117,26 @@ export default function ReadingPage() {
           setIsBookReadOpen(true);
         }
       }
-    } catch (error) {
+    } catch (error: unknown) {
+      const status =
+        typeof error === "object" &&
+        error !== null &&
+        "response" in error &&
+        typeof (error as { response?: { status?: unknown } }).response
+          ?.status === "number"
+          ? (error as { response: { status: number } }).response.status
+          : undefined;
+
+      if (status === 409 && targetBookId) {
+        try {
+          const refreshedData = await getBookById(targetBookId);
+          syncBookState(refreshedData.book || refreshedData);
+        } catch (refreshError) {
+          console.error("Failed to sync book state after 409:", refreshError);
+        }
+        return;
+      }
+
       console.error("Reading action failed:", error);
     } finally {
       setIsSubmitting(false);

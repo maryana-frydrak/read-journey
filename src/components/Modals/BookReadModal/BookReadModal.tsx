@@ -14,7 +14,6 @@ interface BookReadModalProps {
 export default function BookReadModal({
   isOpen,
   title = "The book is read",
-  message = "It was an exciting journey, where each page revealed new horizons, and the characters became inseparable friends.",
   duration = 4000,
   onClose,
 }: BookReadModalProps) {
@@ -68,7 +67,7 @@ export default function BookReadModal({
         <div className={styles.content}>
           <div className={styles.iconWrapper}>
             <img
-              src="/images/books-stack.png"
+              src="/images/books-illustration.png"
               alt="Stack of books"
               width={68}
               height={70}
@@ -76,7 +75,12 @@ export default function BookReadModal({
             />
           </div>
           <h3 className={styles.title}>{title}</h3>
-          <p className={styles.message}>{message}</p>
+          <p className={styles.message}>
+            It was an <span className={styles.highlight}>exciting journey</span>
+            , where each page revealed new horizons, and the characters became
+            inseparable <br />
+            friends.
+          </p>
         </div>
       </div>
     </div>
