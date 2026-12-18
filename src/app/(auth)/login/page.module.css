@@ -4,22 +4,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  padding: 20px;
 }
 
 .container {
   width: 100%;
-  max-width: 1216px;
+  max-width: 335px;
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: stretch;
-  gap: 16px;
-}
-
-.container > * {
-  flex: 0 0 calc(50% - 8px);
-  width: calc(50% - 8px);
-  max-width: calc(50% - 8px);
+  gap: 10px;
 }
 
 .imageWrapper {
@@ -28,20 +22,16 @@
   border-radius: 30px;
   align-items: flex-end;
   justify-content: center;
-  padding-top: 80px;
-  padding-left: 98px;
-  padding-right: 97px;
+  padding: 20px 40px 0 40px;
   overflow: hidden;
-  min-height: 600px;
+  min-height: 351px;
 }
 
 .imageContainer {
   position: relative;
   width: 100%;
-  height: 100%;
-  max-width: 405px;
+  max-width: 255px;
   display: flex;
-  align-items: flex-end;
 }
 
 .image {
@@ -49,4 +39,50 @@
   object-position: bottom;
   width: 100%;
   height: auto;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 32px;
+  }
+
+  .container {
+    max-width: 704px;
+  }
+
+  .imageWrapper {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1216px;
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .container > * {
+    flex: 0 0 calc(50% - 8px);
+    width: calc(50% - 8px);
+    max-width: calc(50% - 8px);
+  }
+
+  .imageWrapper {
+    display: flex;
+    padding: 80px 97px 0 98px;
+    min-height: 736px;
+  }
+
+  .imageContainer {
+    justify-content: center;
+    align-self: stretch;
+    max-width: 405px;
+  }
+
+  .image {
+    width: auto;
+    object-fit: contain;
+    object-position: top;
+  }
 }

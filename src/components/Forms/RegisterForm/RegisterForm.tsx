@@ -69,9 +69,16 @@ export default function RegisterForm() {
         </div>
 
         <h1 className={styles.title}>
-          Expand your <br />
-          mind, reading <br />
-          <span className={styles.titleSecondary}>a book</span>
+          <span className={styles.mobileLines}>
+            Expand your mind,
+            <br /> reading
+            <span className={styles.titleSecondary}> a book</span>
+          </span>
+          <span className={styles.desktopTabletLines}>
+            Expand your <br />
+            mind, reading <br />
+            <span className={styles.titleSecondary}>a book</span>
+          </span>
         </h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
