@@ -1,14 +1,14 @@
 .header {
   width: 100%;
-  padding: 32px 32px 16px;
+  padding: 20px 20px 10px;
   background-color: transparent;
 }
 
 .container {
-  min-width: 1216px;
-  height: 74px;
+  max-width: 100%;
+  height: 57px;
   margin: 0 auto;
-  padding: 28px 16px;
+  padding: 12px 16px 12px 20px;
   background-color: #1f1f1f;
   border-radius: 15px;
   display: flex;
@@ -19,7 +19,7 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 4px;
+  flex-shrink: 0;
 }
 
 .logo svg {
@@ -27,13 +27,7 @@
 }
 
 .logoText {
-  font-weight: 700;
-  font-size: 18px;
-
-  line-height: 1;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #f9f9f9;
+  display: none;
 }
 
 .logo:hover,
@@ -42,58 +36,23 @@
 }
 
 .nav {
-  display: flex;
-  gap: 40px;
-}
-
-.navLink {
-  position: relative;
-  font-weight: 500;
-  font-size: 16px;
-
-  line-height: 1.125;
-  letter-spacing: -0.02em;
-  color: #686868;
-
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.navLink:hover,
-.navLink:focus {
-  color: #f9f9f9;
-}
-
-.active {
-  color: #f9f9f9;
-}
-
-.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 100%;
-  height: 3px;
-  background-color: #4f92f7;
-  border-radius: 8px;
+  display: none;
 }
 
 .userBlock {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
 }
 
 .userBar {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
   background-color: #262626;
   border: 1px solid rgba(249, 249, 249, 0.2);
@@ -104,10 +63,11 @@
   font-weight: 700;
   font-size: 16px;
 
-  line-height: 1.12;
+  line-height: 1;
   letter-spacing: -0.02em;
   text-align: center;
   color: #f9f9f9;
+  flex-shrink: 0;
 }
 
 .avatar:hover,
@@ -118,30 +78,129 @@
 }
 
 .userName {
-  font-weight: 700;
-  font-size: 16px;
-
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-align: center;
-  color: #f9f9f9;
-}
-
-.userName:hover,
-.userName:focus {
-  opacity: 0.6;
+  display: none;
 }
 
 .logoutBtn {
+  display: none;
+}
+
+.burgerBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.burgerBtn svg {
+  stroke-width: 2px;
+  stroke: #f9f9f9;
+}
+
+.burgerBtn:hover,
+.burgerBtn:focus {
+  opacity: 0.6;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(20, 20, 20, 0.6);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drawer {
+  width: 54%;
+  min-width: 170px;
+  max-width: 390px;
+  height: 100%;
+  background-color: #262626;
+  padding: 34px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.closeBtn {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #f9f9f9;
+}
+
+.closeBtn svg {
+  stroke: #f9f9f9;
+  transition: opacity 0.2s ease;
+}
+
+.closeBtn:hover svg,
+.closeBtn:focus svg {
+  opacity: 0.6;
+}
+
+.drawerNav {
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.drawerLink {
+  position: relative;
+  font-weight: 500;
+  font-size: 16px;
+
+  line-height: 1.25;
+  color: #686868;
+
+  text-decoration: none;
+}
+
+.drawerLink:hover,
+.drawerLink:focus {
+  color: #f9f9f9;
+}
+
+.drawerActive {
+  color: #f9f9f9;
+}
+
+.drawerActive::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 3px;
+  background-color: #4f92f7;
+  border-radius: 8px;
+}
+
+.drawerLogoutBtn {
   background: transparent;
   border: 1px solid rgba(249, 249, 249, 0.2);
   border-radius: 30px;
-  padding: 12px 28px;
+  padding: 10px 20px;
 
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
 
-  line-height: 1.12;
+  line-height: 1.29;
   letter-spacing: 0.02em;
   color: #f9f9f9;
 
@@ -150,8 +209,145 @@
     border-color 0.2s ease;
 }
 
-.logoutBtn:hover {
+.drawerLogoutBtn:hover,
+.drawerLogoutBtn:focus {
   background-color: #f9f9f9;
   border: none;
   color: #1f1f1f;
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: 32px 32px 16px;
+  }
+
+  .container {
+    min-width: 704px;
+    height: 74px;
+    padding: 16px;
+  }
+
+  .nav {
+    display: flex;
+    gap: 32px;
+  }
+
+  .navLink {
+    position: relative;
+    font-weight: 500;
+    font-size: 16px;
+
+    line-height: 1.125;
+    letter-spacing: -0.02em;
+    color: #686868;
+
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .navLink:hover,
+  .navLink:focus {
+    color: #f9f9f9;
+  }
+
+  .active {
+    color: #f9f9f9;
+  }
+
+  .active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 3px;
+    background-color: #4f92f7;
+    border-radius: 8px;
+  }
+
+  .userBlock {
+    gap: 16px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    line-height: 1.125;
+  }
+
+  .logoutBtn {
+    display: flex;
+    background: transparent;
+    border: 1px solid rgba(249, 249, 249, 0.2);
+    border-radius: 30px;
+    padding: 12px 28px;
+
+    font-weight: 700;
+    font-size: 16px;
+
+    line-height: 1.125;
+    letter-spacing: 0.02em;
+    color: #f9f9f9;
+
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .logoutBtn:hover,
+  .logoutBtn:focus {
+    background-color: #f9f9f9;
+    border: none;
+    color: #1f1f1f;
+  }
+
+  .burgerBtn,
+  .backdrop {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    min-width: 1216px;
+  }
+
+  .logo {
+    gap: 4px;
+  }
+
+  .logoText {
+    display: flex;
+    font-weight: 700;
+    font-size: 18px;
+
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #f9f9f9;
+  }
+
+  .nav {
+    gap: 40px;
+  }
+
+  .userBar {
+    gap: 12px;
+  }
+
+  .userName {
+    display: flex;
+    font-weight: 700;
+    font-size: 16px;
+
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #f9f9f9;
+  }
+
+  .userName:hover,
+  .userName:focus {
+    opacity: 0.6;
+  }
 }

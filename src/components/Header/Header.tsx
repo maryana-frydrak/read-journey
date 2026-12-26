@@ -9,8 +9,11 @@ import styles from "./Header.module.css";
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
+
   const [userName, setUserName] = useState<string>("");
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -30,13 +33,40 @@ export default function Header() {
     fetchUser();
   }, []);
 
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
+  useEffect(() => {
+    if (!isMenuOpen && !isLogoutModalOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isMenuOpen, isLogoutModalOpen]);
+
   const avatarLetter = userName ? userName.charAt(0).toUpperCase() : "U";
 
   const handleOpenModal = () => {
+    setIsMenuOpen(false);
     setIsLogoutModalOpen(true);
   };
-
-  const router = useRouter();
 
   const handleConfirmLogout = () => {
     try {
@@ -93,13 +123,74 @@ export default function Header() {
             Log out
           </button>
 
-          <LogoutModal
-            isOpen={isLogoutModalOpen}
-            onClose={() => setIsLogoutModalOpen(false)}
-            onConfirm={handleConfirmLogout}
-          />
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            className={styles.burgerBtn}
+            aria-label="Open navigation menu"
+            aria-expanded={isMenuOpen}
+          >
+            <svg width="28" height="28">
+              <use href="/icons.svg#icon-burger" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      {isMenuOpen && (
+        <div
+          className={styles.backdrop}
+          onClick={() => setIsMenuOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <aside className={styles.drawer} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen(false)}
+              className={styles.closeBtn}
+              aria-label="Close navigation menu"
+            >
+              <svg width="28" height="28">
+                <use href="/icons.svg#icon-close" />
+              </svg>
+            </button>
+
+            <nav className={styles.drawerNav}>
+              <Link
+                href="/recommended"
+                className={`${styles.drawerLink} ${
+                  pathname === "/recommended" ? styles.drawerActive : ""
+                }`}
+              >
+                Home
+              </Link>
+              <Link
+                href="/library"
+                className={`${styles.drawerLink} ${
+                  pathname === "/library" ? styles.drawerActive : ""
+                }`}
+              >
+                My library
+              </Link>
+            </nav>
+
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              className={styles.drawerLogoutBtn}
+            >
+              Log out
+            </button>
+          </aside>
+        </div>
+      )}
+
+      <LogoutModal
+        isOpen={isLogoutModalOpen}
+        onClose={() => setIsLogoutModalOpen(false)}
+        onConfirm={handleConfirmLogout}
+      />
     </header>
   );
 }
