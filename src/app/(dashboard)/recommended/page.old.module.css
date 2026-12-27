@@ -1,0 +1,393 @@
+.container {
+  display: flex;
+  gap: 16px;
+  min-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px 27px;
+  color: #1f1f1f;
+  background-color: #141414;
+  min-height: calc(100vh - 80px);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 353px;
+  flex-shrink: 0;
+  padding: 40px 20px 20px;
+
+  border-radius: 30px;
+  background-color: #1f1f1f;
+}
+
+.filtersWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #f9f9f9;
+
+  padding-left: 14px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: row;
+}
+
+.inputContainer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  background-color: #262626;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 14px;
+
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #686868;
+  outline: none;
+}
+
+.inputContainer:hover,
+.inputContainer:focus {
+  border: 1px solid rgba(249, 249, 249, 0.1);
+}
+
+.input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #f9f9f9;
+
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+}
+
+.applyBtn {
+  margin-top: 12px;
+  border: 1px solid rgba(249, 249, 249, 0.2);
+  border-radius: 30px;
+  padding: 12px 24px;
+  width: 122px;
+  height: 42px;
+
+  font-weight: 700;
+  font-size: 16px;
+
+  line-height: 1.125;
+  letter-spacing: 0.02em;
+  color: #f9f9f9;
+  transition: all 0.2s ease;
+}
+
+.applyBtn:hover,
+.applyBtn:focus {
+  background-color: #f9f9f9;
+  color: #1f1f1f;
+  border: none;
+}
+
+.workoutContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.workoutBox {
+  border-radius: 12px;
+  width: 313px;
+  height: auto;
+
+  background-color: #262626;
+
+  padding: 20px;
+}
+
+.workoutTitle {
+  font-weight: 700;
+  font-size: 20px;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  color: #f9f9f9;
+
+  margin-bottom: 40px;
+}
+
+.workoutList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.workoutItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: #f9f9f9;
+  border-radius: 50%;
+
+  font-weight: 700;
+  font-size: 20px;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #1f1f1f;
+
+  flex-shrink: 0;
+}
+
+.stepText {
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #f9f9f9;
+}
+
+.accentText {
+  color: #686868;
+}
+
+.workoutLink {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  margin-top: 26px;
+
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  color: #686868;
+
+  transition: color 0.2s ease;
+}
+
+.workoutLink:hover,
+.workoutLink:focus {
+  color: #f9f9f9;
+}
+
+.workoutLink .iconUpRight {
+  display: block;
+  width: 24px;
+  height: 24px;
+  stroke: #fbfbfb;
+  transition:
+    stroke 0.3s ease,
+    transform 0.3s ease;
+}
+
+.workoutLink:hover .iconUpRight,
+.workoutLink:focus .iconUpRight {
+  stroke: #686868;
+  transform: rotate(-45deg) translateY(-2px);
+}
+
+.quoteBox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  border-radius: 12px;
+  width: 313px;
+  height: auto;
+
+  background-color: #262626;
+  padding: 15px 20px;
+}
+
+.quoteIconWrapper {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quoteIconWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.quoteText {
+  font-weight: 500;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #686868;
+  margin: 0;
+}
+
+.highLight {
+  color: #f9f9f9;
+}
+
+.content {
+  flex-grow: 1;
+  background-color: #1f1f1f;
+  border-radius: 30px;
+  min-width: 847px;
+  padding: 40px 40px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 28px;
+
+  line-height: 1.14;
+  letter-spacing: 0.02em;
+  color: #f9f9f9;
+}
+
+.paginationArrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrowBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 1px solid rgba(249, 249, 249, 0.2);
+  color: #f9f9f9;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.arrowBtn:hover:not(:disabled),
+.arrowBtn:focus:not(:disabled) {
+  border-color: #f9f9f9;
+}
+
+.arrowBtn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.arrowIcon {
+  stroke: currentColor;
+  fill: none;
+}
+
+.booksGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 27px 20px;
+  align-items: flex-start;
+}
+
+.bookCard {
+  display: flex;
+  flex-direction: column;
+  width: 137px;
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 208px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.bookImage {
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.bookTitle {
+  font-weight: 700;
+  font-size: 14px;
+
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: #f9f9f9;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 8px 0 2px;
+}
+
+.bookAuthor {
+  font-weight: 500;
+  font-size: 10px;
+
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #686868;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.noBooks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 65vh;
+
+  color: #f9f9f9;
+  font-size: 20px;
+}

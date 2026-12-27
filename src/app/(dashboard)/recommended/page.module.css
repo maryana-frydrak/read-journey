@@ -1,9 +1,10 @@
 .container {
   display: flex;
-  gap: 16px;
-  min-width: 1280px;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 32px 27px;
+  padding: 0 20px 40px;
   color: #1f1f1f;
   background-color: #141414;
   min-height: calc(100vh - 80px);
@@ -13,9 +14,9 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 353px;
+  max-width: 100%;
   flex-shrink: 0;
-  padding: 40px 20px 20px;
+  padding: 20px;
 
   border-radius: 30px;
   background-color: #1f1f1f;
@@ -29,9 +30,9 @@
 
 .sectionTitle {
   font-weight: 500;
-  font-size: 14px;
+  font-size: 10px;
 
-  line-height: 1.29;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   color: #f9f9f9;
 
@@ -49,17 +50,17 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  height: 50px;
+  height: 44px;
   background-color: #262626;
   border: none;
   border-radius: 12px;
-  padding: 16px 14px;
+  padding: 14px;
 
   white-space: nowrap;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 12px;
 
-  line-height: 1.29;
+  line-height: 1.33;
   letter-spacing: -0.02em;
   color: #686868;
   outline: none;
@@ -78,9 +79,9 @@
   color: #f9f9f9;
 
   font-weight: 500;
-  font-size: 14px;
+  font-size: 12px;
 
-  line-height: 1.29;
+  line-height: 1.33;
   letter-spacing: -0.02em;
 }
 
@@ -88,14 +89,14 @@
   margin-top: 12px;
   border: 1px solid rgba(249, 249, 249, 0.2);
   border-radius: 30px;
-  padding: 12px 24px;
-  width: 122px;
-  height: 42px;
+  padding: 10px 18px;
+  width: 98px;
+  height: 38px;
 
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
 
-  line-height: 1.12;
+  line-height: 1.29;
   letter-spacing: 0.02em;
   color: #f9f9f9;
   transition: all 0.2s ease;
@@ -115,7 +116,7 @@
 
 .workoutBox {
   border-radius: 12px;
-  width: 313px;
+  max-width: 100%;
   height: auto;
 
   background-color: #262626;
@@ -125,14 +126,14 @@
 
 .workoutTitle {
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18px;
 
   line-height: 1;
   letter-spacing: -0.02em;
   text-align: left;
   color: #f9f9f9;
 
-  margin-bottom: 40px;
+  margin-bottom: 20px;
 }
 
 .workoutList {
@@ -145,20 +146,20 @@
 .workoutItem {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .stepNumber {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   background-color: #f9f9f9;
   border-radius: 50%;
 
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18px;
 
   line-height: 1;
   letter-spacing: -0.02em;
@@ -186,7 +187,7 @@
   flex-direction: row;
   justify-content: space-between;
 
-  margin-top: 26px;
+  margin-top: 20px;
 
   font-weight: 500;
   font-size: 14px;
@@ -222,56 +223,19 @@
 }
 
 .quoteBox {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-
-  border-radius: 12px;
-  width: 313px;
-  height: auto;
-
-  background-color: #262626;
-  padding: 15px 20px;
-}
-
-.quoteIconWrapper {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.quoteIconWrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.quoteText {
-  font-weight: 500;
-  font-size: 14px;
-
-  line-height: 1.29;
-  letter-spacing: -0.02em;
-  color: #686868;
-  margin: 0;
-}
-
-.highLight {
-  color: #f9f9f9;
+  display: none;
 }
 
 .content {
   flex-grow: 1;
   background-color: #1f1f1f;
   border-radius: 30px;
-  min-width: 847px;
-  padding: 40px;
+  max-width: 100%;
+  padding: 40px 20px;
+
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 34px;
 }
 
 .headerTop {
@@ -282,9 +246,9 @@
 
 .title {
   font-weight: 700;
-  font-size: 28px;
+  font-size: 20px;
 
-  line-height: 1.14;
+  line-height: 1;
   letter-spacing: 0.02em;
   color: #f9f9f9;
 }
@@ -295,8 +259,8 @@
 }
 
 .arrowBtn {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: transparent;
   border: 1px solid rgba(249, 249, 249, 0.2);
@@ -305,7 +269,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
   transition: all 0.2s;
 }
 
@@ -327,7 +290,7 @@
 .booksGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 27px 20px;
+  gap: 21px;
   align-items: flex-start;
 }
 
@@ -336,24 +299,6 @@
   flex-direction: column;
   width: 137px;
 }
-
-/* .imageWrapper {
-  height: 208px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-sizing: border-box;
-} */
-
-/* .bookImage {
-  width: 100%;
-  height: 208px;
-  object-fit: contain;
-  border-radius: 8px;
-  background-color: #262626;
-} */
 
 .imageWrapper {
   width: 100%;
@@ -370,14 +315,6 @@
   object-fit: contain;
   border-radius: 8px;
 }
-
-/* .bookImage {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-} */
 
 .bookTitle {
   font-weight: 700;
@@ -415,5 +352,163 @@
   min-height: 65vh;
 
   color: #f9f9f9;
-  font-size: 20px;
+  font-size: 18px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    gap: 16px;
+    padding: 0 32px 32px;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    gap: 32px;
+    padding: 32px;
+  }
+
+  .filtersWrapper,
+  .workoutContainer {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .sectionTitle {
+    font-size: 14px;
+    line-height: 1.29;
+  }
+
+  .inputContainer {
+    height: 50px;
+    padding: 16px 14px;
+    font-size: 14px;
+    line-height: 1.29;
+  }
+
+  .input {
+    font-size: 14px;
+    line-height: 1.29;
+  }
+
+  .applyBtn {
+    padding: 12px 24px;
+    width: 122px;
+    height: 42px;
+    font-size: 16px;
+    line-height: 1.125;
+  }
+
+  .workoutTitle {
+    font-size: 20px;
+    margin-bottom: 40px;
+  }
+
+  .stepNumber {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .workoutLink {
+    margin-top: 26px;
+  }
+
+  .content {
+    padding: 40px;
+    gap: 28px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 1.14;
+  }
+
+  .arrowBtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .booksGrid {
+    gap: 27px 25px;
+  }
+
+  .noBooks {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    flex-direction: row;
+    min-width: 1280px;
+    padding: 0 32px 27px;
+  }
+
+  .sidebar {
+    flex-direction: column;
+    width: 353px;
+    padding: 40px 20px 20px;
+  }
+
+  .filtersWrapper,
+  .workoutContainer {
+    flex: 0 0 auto;
+    min-width: auto;
+    width: 100%;
+  }
+
+  .workoutBox {
+    width: 313px;
+  }
+
+  .quoteBox {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    border-radius: 12px;
+    min-width: 313px;
+    height: auto;
+
+    background-color: #262626;
+    padding: 15px 20px;
+  }
+
+  .quoteIconWrapper {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .quoteIconWrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .quoteText {
+    font-weight: 500;
+    font-size: 14px;
+
+    line-height: 1.29;
+    letter-spacing: -0.02em;
+    color: #686868;
+    margin: 0;
+  }
+
+  .highLight {
+    color: #f9f9f9;
+  }
+
+  .content {
+    min-width: 847px;
+    padding: 40px 40px 28px;
+  }
+
+  .booksGrid {
+    gap: 27px 20px;
+  }
 }
